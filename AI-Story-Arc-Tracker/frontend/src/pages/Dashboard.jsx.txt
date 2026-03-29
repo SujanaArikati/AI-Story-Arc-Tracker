@@ -1,0 +1,37 @@
+import { useState } from "react";
+import useStory from "../hooks/useStory";
+import Timeline from "../components/Timeline";
+import SentimentChart from "../components/SentimentChart";
+import EntityList from "../components/EntityList";
+
+export default function Dashboard() {
+  const [topic, setTopic] = useState("");
+  const { data, getStory } = useStory();
+
+  return (
+    <div className="p-5">
+      <h1>Story Arc Tracker</h1>
+
+      <input
+        value={topic}
+        onChange={(e) => setTopic(e.target.value)}
+        className="text-black"
+      />
+
+      <button onClick={() => getStory(topic)}>Analyze</button>
+
+      {data && (
+        <div>
+          <h2>{data.topic}</h2>
+
+          <SentimentChart data={data.sentiment_series} />
+          <EntityList entities={data.entities} />
+          <Timeline events={data.timeline} />
+
+          <p>{data.contrarian}</p>
+          <p>{data.prediction}</p>
+        </div>
+      )}
+    </div>
+  );
+}

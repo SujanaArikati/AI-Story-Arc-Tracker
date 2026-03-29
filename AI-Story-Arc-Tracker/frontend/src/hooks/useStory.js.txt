@@ -1,0 +1,13 @@
+import { useState } from "react";
+import { fetchStory } from "../api/storyApi";
+
+export default function useStory() {
+  const [data, setData] = useState(null);
+
+  const getStory = async (topic) => {
+    const result = await fetchStory(topic);
+    setData(result);
+  };
+
+  return { data, getStory };
+}

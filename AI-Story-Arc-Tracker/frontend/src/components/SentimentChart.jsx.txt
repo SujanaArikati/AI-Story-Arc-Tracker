@@ -1,0 +1,13 @@
+import { LineChart, Line, XAxis, YAxis } from "recharts";
+
+export default function SentimentChart({ data }) {
+  const chartData = data.map((v, i) => ({ i, v }));
+
+  return (
+    <LineChart width={400} height={200} data={chartData}>
+      <XAxis dataKey="i" />
+      <YAxis />
+      <Line dataKey="v" />
+    </LineChart>
+  );
+}

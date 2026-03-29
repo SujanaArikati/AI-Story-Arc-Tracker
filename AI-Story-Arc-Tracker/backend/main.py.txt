@@ -1,0 +1,28 @@
+from fastapi import FastAPI
+from services.news import fetch_news
+from services.nlp import analyze_sentiment, extract_entities
+from services.timeline import build_timeline
+from services.insights import contrarian_view, prediction
+
+app = FastAPI()
+
+@app.get("/story/{topic}")
+def story_arc(topic: str):
+    articles = fetch_news(topic)
+
+    texts = [a["title"] for a in articles]
+
+    sentiment_scores = analyze_sentiment(texts)
+    timeline = build_timeline(articles)
+
+    full_text = " ".join(texts)
+    entities = extract_entities(full_text)
+
+    return {
+        "topic": topic,
+        "timeline": timeline,
+        "entities": entities[:10],
+        "sentiment_series": sentiment_scores,
+        "contrarian": contrarian_view(sentiment_scores),
+        "prediction": prediction(sentiment_scores)
+    }

@@ -1,0 +1,5 @@
+def build_timeline(articles):
+    return sorted(
+        [{"event": a["title"], "date": a["date"]} for a in articles],
+        key=lambda x: x["date"]
+    )

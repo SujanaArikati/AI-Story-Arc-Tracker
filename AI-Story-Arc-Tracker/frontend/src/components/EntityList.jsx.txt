@@ -1,0 +1,9 @@
+export default function EntityList({ entities }) {
+  return (
+    <ul>
+      {entities.map((e, i) => (
+        <li key={i}>{e}</li>
+      ))}
+    </ul>
+  );
+}

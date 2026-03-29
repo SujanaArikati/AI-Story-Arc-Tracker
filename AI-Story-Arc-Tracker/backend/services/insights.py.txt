@@ -1,0 +1,8 @@
+def contrarian_view(scores):
+    if sum(scores) > 0:
+        return "Despite positive trend, risks still exist."
+    return "Negative sentiment, but recovery possible."
+
+def prediction(scores):
+    avg = sum(scores) / len(scores)
+    return "Uptrend likely" if avg > 0 else "Volatility expected"

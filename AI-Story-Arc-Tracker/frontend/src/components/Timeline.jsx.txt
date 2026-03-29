@@ -1,0 +1,11 @@
+export default function Timeline({ events }) {
+  return (
+    <div>
+      {events.map((e, i) => (
+        <div key={i}>
+          <strong>{e.date}</strong> - {e.event}
+        </div>
+      ))}
+    </div>
+  );
+}
